@@ -1,0 +1,125 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Details Form</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+#loaderPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+}
+
+.loader{
+    width:80px;
+    height:80px;
+    border:8px solid rgba(255,255,255,0.3);
+    border-top:8px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+#formPage{
+    display:none;
+    max-width:500px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 15px gray;
+}
+
+h2{
+    text-align:center;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#result{
+    text-align:center;
+    color:green;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loaderPage">
+    <div class="loader"></div>
+    <h2>Loading...</h2>
+    <p>Please Wait (3 Minutes)</p>
+</div>
+
+<div id="formPage">
+    <h2>Basic Details Form</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+
+    <input type="text" id="place" placeholder="Enter Place">
+
+    <input type="number" id="age" placeholder="Enter Age">
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <textarea id="about" placeholder="About Yourself"></textarea>
+
+    <button onclick="submitForm()">Submit</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+
+setTimeout(function(){
+    document.getElementById("loaderPage").style.display="none";
+    document.getElementById("formPage").style.display="block";
+},180000); // 3 minutes
+
+function submitForm(){
+
+    let name=document.getElementById("name").value;
+    let place=document.getElementById("place").value;
+
+    document.getElementById("result").innerHTML =
+    "Thank You " + name + " from " + place + "! Form Submitted Successfully.";
+}
+</script>
+
+</body>
+</html>
+```
